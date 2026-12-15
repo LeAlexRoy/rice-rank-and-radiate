@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- The whole app is the self-contained static file `docs/index.html` (inline CSS and vanilla JS, relative-path safe). Why: GitHub Pages serves `/docs` with no build step.
+- `src/routes/index.tsx` only embeds that file via a `?raw` import in an iframe. Never reimplement app logic in React or copy the HTML elsewhere. Why: one implementation for both Preview and GitHub Pages.
